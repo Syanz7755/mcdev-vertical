@@ -1,0 +1,55 @@
+{
+  "schema": "mcdev-coverage/1",
+  "ms": "MS-xx",
+  "mc": "MC-xx",
+  "definition": "待填定义版本与条款",
+  "candidate_sha256": null,
+  "sources": [
+    {
+      "id": "Tnn",
+      "revision": "待填原表版本",
+      "term": "待填原词",
+      "decision": "待填取舍依据",
+      "request": "待填任务原意"
+    }
+  ],
+  "variants": [
+    {
+      "id": "MC-xx-Bnn",
+      "when": "待填输入判据",
+      "output": "待填独立输出",
+      "criterion": "待填独验判据",
+      "counterexample": "待填反例",
+      "combinations": [
+        {
+          "conditions": [],
+          "targets": []
+        }
+      ],
+      "path": "待填实际入口或缺口"
+    }
+  ],
+  "families": [
+    {
+      "id": "family-key",
+      "parent": null,
+      "rationale": "待填抽样价值"
+    }
+  ],
+  "samples": [
+    {
+      "id": "sample-key",
+      "source_ids": [
+        "Tnn"
+      ],
+      "variant": "MC-xx-Bnn",
+      "family": "family-key",
+      "conditions": [],
+      "targets": [],
+      "instance": "待填体系与工况",
+      "status": "undone",
+      "reason": "尚未独验"
+    }
+  ],
+  "evidence": []
+}

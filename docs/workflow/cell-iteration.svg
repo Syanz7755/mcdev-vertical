@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="322" viewBox="0 0 1080 322">
+<rect x="8" y="15" width="241" height="112" rx="14" fill="#174266"/>
+<text x="128.5" y="64.4" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">smart model</text>
+<text x="128.5" y="93.7" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#FFFFFF">每个 cell 出 2–3 道小题</text>
+<polyline fill="none" stroke="#557185" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="251,71 293,71"/>
+<polygon fill="#557185" points="293,71 280.0,78.0 280.0,64.0"/>
+<rect x="296" y="15" width="281" height="112" rx="14" fill="#E4F0FF"/>
+<text x="436.5" y="64.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#12344F">diligent model (DP)</text>
+<text x="436.5" y="93.7" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#465F73">组合 variant 与 family 规则</text>
+<polyline fill="none" stroke="#557185" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="579,71 621,71"/>
+<polygon fill="#557185" points="621,71 608.0,78.0 608.0,64.0"/>
+<polygon points="624.0,71 726,10.0 828.0,71 726,132.0" fill="#FFEBC7"/>
+<text x="726" y="79.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#12344F">快测全过？</text>
+<polyline fill="none" stroke="#096356" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="829,71 896,71"/>
+<polygon fill="#096356" points="896,71 883.0,78.0 883.0,64.0"/>
+<text x="862" y="58.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#096356">是</text>
+<rect x="899" y="15" width="173" height="112" rx="14" fill="#D6F5EC"/>
+<text x="985.5" y="64.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#096356">独立复验</text>
+<text x="985.5" y="93.7" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="19" font-weight="400" fill="#465F73">通过才记 done</text>
+<polyline fill="none" stroke="#91521B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="726,134 726,201"/>
+<polygon fill="#91521B" points="726,201 719.0,188.0 733.0,188.0"/>
+<text x="749" y="173.0" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#91521B">否</text>
+<rect x="598" y="204" width="256" height="105" rx="14" fill="#FFF1D6"/>
+<text x="726.0" y="249.6" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#91521B">smart model</text>
+<text x="726.0" y="279.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#465F73">定位失败，反馈给 DP</text>
+<polyline fill="none" stroke="#91521B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="596,256 526,256"/>
+<polygon fill="#91521B" points="526,256 539.0,249.0 539.0,263.0"/>
+<rect x="240" y="204" width="283" height="105" rx="14" fill="#E4F0FF"/>
+<text x="381.5" y="249.6" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="23" font-weight="700" fill="#12344F">diligent model (DP)</text>
+<text x="381.5" y="279.5" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-size="20" font-weight="400" fill="#465F73">修正共用方法，重跑题组</text>
+<polyline fill="none" stroke="#557185" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="437,202 437,130"/>
+<polygon fill="#557185" points="437,130 444.0,143.0 430.0,143.0"/>
+</svg>

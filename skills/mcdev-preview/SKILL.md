@@ -1,15 +1,23 @@
 ---
 name: mcdev-preview
-description: Prepare an offline MC development plan, review the six required answer groups and explain blocked execution.
+description: 启动、恢复或预检已有 MC 的扩展计划时使用。仅做离线核对，识别缺项、冲突和下一步所需的分工。
 metadata:
   version: "0.2.0-dev"
 ---
 
-# MC 垂直开发预览
+# 准备本轮计划
 
-先阅读 README.md 的离线边界。使用 `python preview.py defaults` 和 `python preview.py questions`，识别本轮实际成员、宿主及起始版本。未指定起点时只列候选，禁止复制教学回答作为用户授权。
+先读[使用说明](../../docs/USAGE.md)。项目技能是给 Agent 的工作规则。离线工具不执行开发、调用模型、申请资源或签署。
 
-1. 从开发者提供的项目输入清单核对定义、材料树、SKU、版本、公开测试及验收要求。合法输入未覆盖时记缺口。区分改变计算路径的单层分支和按 MC 独立的开放材料树。只为确实改变算法、参数准备或验收的材料差异增加指令。
-2. 使用 `python preview.py plan` 查看缺项。只问未答或冲突项，说明目标、人员、模型、资源、预算、数据授权六组信息。模型自拟功能题允许换样和合成输入，Harbor 真实需求仅用于发布前检查。保留同源组，调试题不能充当留出。
-3. 协调者划出互斥写域和统一派单人，决定接管时机。实现人及参与接管者不得独审。本工具只能预览，不申请服务、不启动作业、不写入产品。缺依赖或缺证据时记录下一步。
-4. 解释摘要、同题同条件对照、同版本证据与科学判断的区别。演示只使用合成数据，未生成 A 或 B 签署。不要把演示成本作为线上报价。
+1. 新建任务先核对所属 MS、目标 MC、起始版本和能力缺口。恢复任务先读成员的 `EXTEND.md`、上次签署范围和未结记录。实际加载版本不清时列出候选，不能沿用旧结论。
+2. 在仓库根目录用 `python preview.py defaults` 和 `python preview.py questions` 查看默认偏好与必答字段。集中询问任务、分工、模型、资源、预算期限、数据权限中缺失或冲突的部分。显式禁用与未回答分开。示例、历史设置和默认偏好不授予权限。
+3. 有本轮文件时用 `python preview.py plan --session .mcdev/session.json --snapshot .mcdev/inputs.json`。项目偏好可加 `--project .mcdev/project.json`。仅核对声明、摘要和部分冲突。即使 `preview_complete=true`，也要逐份检查内容、实际入口和依赖。同一文件可支撑多项声明，逐项核实。不得把私题或密钥写入会回显的配置。
+4. 向负责人交回版本、目标、计划摘要、来源、缺项、预期消耗和停止条件。确认谁能派单、谁写共享文件、谁独审。独审者不得参与实现或接管。范围变化时复核受影响的授权。
+
+## 按需转交
+
+- 只读分析定义、SKU 和实装差距，转[能力划分](../mcdev-coverage/SKILL.md)。
+- 团队另有获批环境时，按[开发与返工](../mcdev-development/SKILL.md)推进。远端任务另看[调度与回收](../mcdev-dispatch/SKILL.md)。
+- 已有候选转[独立验收](../mcdev-acceptance/SKILL.md)。同题实验用[配对核验](../baseline-check/SKILL.md)，仅排版用[对照报告](../baseline-comparison-report/SKILL.md)。
+
+`execution_authorized=false` 始终有效。预检完成只交计划，不能把 `run` 当作执行入口。
