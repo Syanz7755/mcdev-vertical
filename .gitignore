@@ -1,0 +1,11 @@
+.mcdev/
+__pycache__/
+build/
+dist/
+*.egg-info/
+.venv/
+
+/demo*.html
+.env
+.env.*
+.pytest_cache/

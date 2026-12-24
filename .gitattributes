@@ -1,0 +1,2 @@
+src/mcdev/resources/** -text
+*.py text eol=lf

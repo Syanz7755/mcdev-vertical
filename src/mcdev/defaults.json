@@ -1,0 +1,52 @@
+{
+  "classification": {
+    "variant": "flat_input_branch",
+    "family": "per_mc_open_tree",
+    "priority": "sku_gap_then_transfer"
+  },
+  "coordinator": {
+    "ownership": "one_writer",
+    "takeover": "independent_review_after_change",
+    "report": "done_pending_evidence"
+  },
+  "questions": {
+    "development": "authored",
+    "prepublish": "harbor",
+    "group_by": "original_source"
+  },
+  "execution": {
+    "preference": "remote_if_authorized",
+    "reuse_public": true,
+    "first_job_probe": true,
+    "retry_limit": 1
+  },
+  "depth": {
+    "checks": [
+      "all_regression",
+      "holdout",
+      "boundary",
+      "invalid",
+      "transfer",
+      "combinations"
+    ],
+    "shared_fix_first": true
+  },
+  "comparison": {
+    "left": "MM",
+    "right": "MM+MC",
+    "same_conditions": true,
+    "highlight": [
+      "different",
+      "one_wrong",
+      "both_wrong",
+      "feedback_cost"
+    ],
+    "language": "zh"
+  },
+  "delivery": {
+    "review_minutes": 10,
+    "suggested_level": "A",
+    "close_resources": true,
+    "publish_default": false
+  }
+}

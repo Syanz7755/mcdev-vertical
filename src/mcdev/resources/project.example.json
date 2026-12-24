@@ -1,0 +1,55 @@
+{
+  "schema": "vertical-input/1",
+  "mode": "example",
+  "level": "A",
+  "roles": {
+    "coordinator": "lead",
+    "developer": "builder",
+    "reviewer": "independent-checker"
+  },
+  "targets": [
+    {
+      "member": "example-mean",
+      "host": "toy-host",
+      "start_version": "0.1-local",
+      "inputs": {
+        "definition": [
+          {
+            "file": "example/definition.md",
+            "sha256": "d9e71a2ddc322e46a9c4007d1a7b23ec2be404709ed7cf14f440a6f2e3a8a87a"
+          }
+        ],
+        "mapping": [
+          {
+            "file": "example/mapping.md",
+            "sha256": "be85bb23a032bf577903bde8e3f08cffbe64b42da8b1f5d6d0d7e18fe52350e4"
+          }
+        ],
+        "baseline": [
+          {
+            "file": "example/start.py",
+            "sha256": "b7097eef99bd00f401eacd18b2e7bb33200d3ea9b091003d4d71ebf2df28b12d"
+          }
+        ],
+        "public_tests": [
+          {
+            "file": "example/public.json",
+            "sha256": "96b965cfc0f1c102fd2ae6aeb37456647c08f3566fbdb9bfbd8b1c8cd979b2de"
+          }
+        ],
+        "acceptance": [
+          {
+            "file": "example/acceptance.md",
+            "sha256": "ddfe9cd415ce2dddbf7fdcbb93837fc4440e60f8f45029010b275117b687a885"
+          }
+        ],
+        "runtime": [
+          {
+            "file": "example/runtime.md",
+            "sha256": "2de213fad832065354c56f7ca101e71d036669313622741d980039243772ff82"
+          }
+        ]
+      }
+    }
+  ]
+}

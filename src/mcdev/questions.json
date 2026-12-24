@@ -1,0 +1,53 @@
+{
+  "task": {
+    "targets": "targets",
+    "level": "level"
+  },
+  "roles": {
+    "subagents": "bool",
+    "coordinator": "str",
+    "developer": "str",
+    "reviewer": "str",
+    "dispatcher": "str",
+    "shared_writer": "str",
+    "takeover": "bool"
+  },
+  "models": {
+    "provider": "str",
+    "coordinator": "str",
+    "developer": "str",
+    "author": "str",
+    "reviewer": "str",
+    "allow": "list",
+    "deny": "list",
+    "substitute": "bool"
+  },
+  "resources": {
+    "environment": "environment",
+    "account_alias": "str",
+    "sandboxes": "count",
+    "threads_per_box": "count",
+    "requests": "count",
+    "heavy": "bool"
+  },
+  "budget": {
+    "cap_minor": "count",
+    "currency": "currency",
+    "token_limit": "count",
+    "retry_limit": "count",
+    "reserve_minor": "count",
+    "deadline": "deadline",
+    "on_limit": "stop"
+  },
+  "permissions": {
+    "read": "paths",
+    "write": "paths",
+    "outbound": "paths",
+    "private_store": "path",
+    "edit_agents": "bool",
+    "commit": "bool",
+    "push": "bool",
+    "publish_product": "bool",
+    "publish_tool": "bool"
+  }
+}

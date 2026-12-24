@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcdev-offline"
+version = "0.2.0.dev0"
+description = "Offline MC development planning and synthetic rehearsal"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+mcdev = "mcdev.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["mcdev*"]
+
+[tool.setuptools.package-data]
+mcdev = ["*.json", "resources/*", "resources/example/*"]
+"mcdev.evidence" = ["README.md"]
+"mcdev.scheduling" = ["README.md"]

@@ -1,0 +1,55 @@
+{
+  "schema": "vertical-input/1",
+  "mode": "example",
+  "level": "A",
+  "roles": {
+    "coordinator": "lead",
+    "developer": "builder",
+    "reviewer": "independent-checker"
+  },
+  "targets": [
+    {
+      "member": "MC-27",
+      "host": "MS-05",
+      "start_version": "example-binary-v1",
+      "inputs": {
+        "definition": [
+          {
+            "file": "materials/definition.md",
+            "sha256": "8c39a97b6b87619f7a4681267a82dd348e62fbe0eec0fff391b94b5e45f8e078"
+          }
+        ],
+        "mapping": [
+          {
+            "file": "materials/mapping.md",
+            "sha256": "dd57c9a38417a90a1160abac595ff54bee261fcc1a2cfd7e93890ce09de9e103"
+          }
+        ],
+        "baseline": [
+          {
+            "file": "materials/baseline.md",
+            "sha256": "19632a71862563d3c52f18409c8022f73117ca8e30009322ec2dc7d3f853e535"
+          }
+        ],
+        "public_tests": [
+          {
+            "file": "materials/public_tests.md",
+            "sha256": "67a9d09061aa62e904a013a5009dd3e91c6647d3fec004865add10756f7c5706"
+          }
+        ],
+        "acceptance": [
+          {
+            "file": "materials/acceptance.md",
+            "sha256": "8aac2fa495d5beeb75255955a08aa297cff5ba2674e2d9a4023ab7d70a79078f"
+          }
+        ],
+        "runtime": [
+          {
+            "file": "materials/runtime.md",
+            "sha256": "4beba4bfd6027151cf14d808204d3ff6c69a09827c45a9207da6f6943f2ddfd6"
+          }
+        ]
+      }
+    }
+  ]
+}

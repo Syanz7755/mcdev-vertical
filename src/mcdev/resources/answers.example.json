@@ -1,0 +1,72 @@
+{
+  "batch": "toy-only",
+  "preferences": {
+    "execution": {
+      "preference": "local"
+    }
+  },
+  "answers": {
+    "task": {
+      "targets": [
+        {
+          "member": "example-mean",
+          "host": "toy-host",
+          "start_version": "0.1-local",
+          "goal": "Reject empty input",
+          "expected": "ValueError",
+          "priority": 1
+        }
+      ],
+      "level": "A"
+    },
+    "roles": {
+      "subagents": false,
+      "coordinator": "lead",
+      "developer": "builder",
+      "reviewer": "independent-checker",
+      "dispatcher": "lead",
+      "shared_writer": "builder",
+      "takeover": false
+    },
+    "models": {
+      "provider": "disabled",
+      "coordinator": "human",
+      "developer": "human",
+      "author": "human",
+      "reviewer": "human",
+      "allow": [],
+      "deny": [],
+      "substitute": false
+    },
+    "resources": {
+      "environment": "disabled",
+      "account_alias": "none",
+      "sandboxes": 0,
+      "threads_per_box": 0,
+      "requests": 0,
+      "heavy": false
+    },
+    "budget": {
+      "cap_minor": 0,
+      "currency": "CNY",
+      "token_limit": 0,
+      "retry_limit": 0,
+      "reserve_minor": 0,
+      "deadline": "2099-01-01T00:00:00+00:00",
+      "on_limit": "stop"
+    },
+    "permissions": {
+      "read": [
+        "example"
+      ],
+      "write": [],
+      "outbound": [],
+      "private_store": "private",
+      "edit_agents": false,
+      "commit": false,
+      "push": false,
+      "publish_product": false,
+      "publish_tool": false
+    }
+  }
+}

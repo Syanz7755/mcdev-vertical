@@ -1,0 +1,73 @@
+{
+  "batch": "toy-only",
+  "preferences": {
+    "execution": {
+      "preference": "local",
+      "retry_limit": 0
+    }
+  },
+  "answers": {
+    "task": {
+      "targets": [
+        {
+          "member": "MC-27",
+          "host": "MS-05",
+          "start_version": "example-binary-v1",
+          "goal": "从二元定温平衡扩展到三元定温平衡",
+          "expected": "给出三元体系的稳定相、相分数和各相组成，并能复核元素守恒。",
+          "priority": 1
+        }
+      ],
+      "level": "A"
+    },
+    "roles": {
+      "subagents": false,
+      "coordinator": "lead",
+      "developer": "builder",
+      "reviewer": "independent-checker",
+      "dispatcher": "lead",
+      "shared_writer": "builder",
+      "takeover": false
+    },
+    "models": {
+      "provider": "disabled",
+      "coordinator": "human",
+      "developer": "human",
+      "author": "human",
+      "reviewer": "human",
+      "allow": [],
+      "deny": [],
+      "substitute": false
+    },
+    "resources": {
+      "environment": "disabled",
+      "account_alias": "none",
+      "sandboxes": 0,
+      "threads_per_box": 0,
+      "requests": 0,
+      "heavy": false
+    },
+    "budget": {
+      "cap_minor": 0,
+      "currency": "CNY",
+      "token_limit": 0,
+      "retry_limit": 0,
+      "reserve_minor": 0,
+      "deadline": "2099-01-01T00:00:00+00:00",
+      "on_limit": "stop"
+    },
+    "permissions": {
+      "read": [
+        "materials"
+      ],
+      "write": [],
+      "outbound": [],
+      "private_store": "private",
+      "edit_agents": false,
+      "commit": false,
+      "push": false,
+      "publish_product": false,
+      "publish_tool": false
+    }
+  }
+}
