@@ -4,6 +4,13 @@
   "mc": "MC-xx",
   "definition": "待填定义版本与条款",
   "candidate_sha256": null,
+  "coverage_policy": {
+    "level": "sparse-minimal",
+    "instruction_blocks": [],
+    "C_direct": null,
+    "C_effective": null,
+    "K_perp": null
+  },
   "sources": [
     {
       "id": "Tnn",
@@ -34,6 +41,24 @@
       "id": "family-key",
       "parent": null,
       "rationale": "待填抽样价值"
+    }
+  ],
+  "instruction_blocks": [
+    {
+      "id": "instruction-key",
+      "scope": "row|column|hybrid",
+      "variants": [],
+      "families": [],
+      "trigger": "待填触发条件",
+      "path": "待填共用算法路径",
+      "input_transform": "待填输入变换",
+      "failure_handling": "待填失败处理",
+      "representative_samples": [],
+      "boundary_samples": [],
+      "transfer_samples": [],
+      "counterexample_samples": [],
+      "version_sha256": null,
+      "status": "planned"
     }
   ],
   "samples": [

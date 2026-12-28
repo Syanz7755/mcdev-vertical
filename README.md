@@ -12,6 +12,8 @@ flowchart LR
 
 [配置与 Agent 提示词](docs/USAGE.md) · [开发流程](docs/MC-VERTICAL-WORKFLOW.md) · [验收清单](docs/MC-VERTICAL-CHECKLIST.md) · [覆盖记录](docs/COVERAGE.md) · [技能](skills/) · [飞书版](https://dptechnology.feishu.cn/wiki/LJhrwnPhJi5Ar9kaSoycc8ztnah)
 
+主契约见 [`docs/contracts/`](docs/contracts/)。它固定交接外壳，允许 Agent 按本地环境扩展 payload，不把模型、算力或平台配置硬编码进项目。
+
 ## 试用预检
 
 在仓库根目录运行。需要带 SQLite 的 Python 3.10 或更高版本，无需账号或额外依赖。

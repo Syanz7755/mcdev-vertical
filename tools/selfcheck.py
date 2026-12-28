@@ -10,7 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {
     "mcdev-preview", "mcdev-coverage", "mcdev-development", "mcdev-dispatch",
-    "baseline-check", "baseline-comparison-report", "mcdev-acceptance",
+    "baseline-check", "baseline-comparison-report", "mcdev-acceptance", "mcdev-contract",
 }
 
 

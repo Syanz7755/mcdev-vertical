@@ -4,6 +4,16 @@
 
 **脚本只做离线预检。** Agent 需要阅读材料、提出方案、跟踪异常，负责人决定范围与授权。实际运行、回收与独审使用团队自己的环境。
 
+## 主契约
+
+计划、QCard、执行回执、反馈、蒸馏经验、证据和交接统一使用 [`docs/contracts/README.md`](contracts/README.md) 的 `mcdev-contract/1` 外壳。契约只固定稳定核心字段，模型、算力、并发、平台和团队偏好由 Agent 询问开发者后写入本地 `payload` 或 `extensions`。未知字段必须保留，新增字段优先采用兼容性加法。
+
+```sh
+python preview.py contract-check docs/contracts/example-contract.json
+```
+
+契约校验只检查结构，不授予执行权限，也不判断科学结论。运行产物留在 `.mcdev/`，契约只引用相对路径和摘要，便于你独立更新项目代码与 QCard 集合。
+
 ```mermaid
 flowchart TD
     A["负责人提供起点、目标和限制"] --> B["脚本核对声明、摘要和配置"]

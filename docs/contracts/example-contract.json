@@ -1,0 +1,26 @@
+{
+  "schema": "mcdev-contract/1",
+  "schema_version": "1.0",
+  "kind": "feedback",
+  "id": "feedback-example-001",
+  "created_at": "2026-01-01T00:00:00+00:00",
+  "producer": {"name": "mcdev-agent", "version": "0.3.0"},
+  "compatibility": {
+    "min_reader": "1.0",
+    "features": ["qcard-feedback", "instruction-distillation"],
+    "unknown_fields": "preserve"
+  },
+  "status": {"state": "reviewed"},
+  "payload": {
+    "qcard_id": "MC-xx-Q001",
+    "attempt_id": "attempt-001",
+    "outcome": "rework",
+    "failure_class": "missing_input_check",
+    "observations": ["公开失败现象"],
+    "suggested_changes": ["补充输入条件检查"],
+    "evidence_refs": [".mcdev/runs/attempt-001/result.json"]
+  },
+  "extensions": {
+    "team_example": {"review_lane": "development"}
+  }
+}

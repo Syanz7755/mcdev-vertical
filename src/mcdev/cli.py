@@ -7,6 +7,7 @@ from pathlib import Path
 from . import __version__
 from .planning import parse, plan, resource, VALID
 from .preflight import check
+from .contract import load as load_contract, validate as validate_contract
 
 def load(path):
     return parse(path.read_text(encoding="utf-8-sig")) if path else {}
@@ -34,6 +35,8 @@ def main(argv=None):
     sub=parser.add_subparsers(dest="action",required=True)
     sub.add_parser("defaults")
     sub.add_parser("questions")
+    contract=sub.add_parser("contract-check",help="validate the open contract envelope")
+    contract.add_argument("document",type=Path)
     init=sub.add_parser("init",help="preview managed rule diff, never writes")
     init.add_argument("--agents",type=Path,default=Path("AGENTS.md"))
     init.add_argument("--undo",action="store_true")
@@ -59,6 +62,10 @@ def main(argv=None):
         elif args.action=="init":
             from .rules import preview
             result=preview(args.agents.read_text(encoding="utf-8") if args.agents.exists() else "",args.undo)
+        elif args.action=="contract-check":
+            result=validate_contract(load_contract(args.document))
+            if not result["valid"]:
+                status=2
         elif args.action in ("questions","defaults"):
             result=resource(args.action)
         elif args.action=="preflight":

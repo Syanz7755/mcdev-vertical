@@ -1,0 +1,31 @@
+{
+  "schema": "mcdev-contract/1",
+  "schema_version": "1.0",
+  "kind": "task",
+  "id": "task-key",
+  "created_at": "填写 ISO-8601 时间",
+  "producer": {"name": "填写 Agent 或工具名", "version": "填写版本"},
+  "compatibility": {
+    "min_reader": "1.0",
+    "features": [],
+    "unknown_fields": "preserve"
+  },
+  "status": {"state": "planned"},
+  "payload": {
+    "project": {"id": "project-key", "batch": "batch-key"},
+    "mc": {"id": "MC-xx", "ms": "MS-xx", "candidate": "版本或摘要"},
+    "goal": {"level": "A", "summary": "本轮目标"},
+    "inputs": {"refs": [], "sha256": []},
+    "capabilities": {
+      "variants": [],
+      "families": [],
+      "coverage_policy": {"level": "sparse-minimal", "C_direct": null, "C_effective": null, "K_perp": null},
+      "instruction_blocks": []
+    },
+    "execution": {"backend": null, "model": null, "resources": null, "authorization": null},
+    "artifacts": [],
+    "acceptance": {"level": "A", "gates": [], "reviewer": null},
+    "next_action": null
+  },
+  "extensions": {}
+}

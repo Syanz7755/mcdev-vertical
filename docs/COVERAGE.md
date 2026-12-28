@@ -16,7 +16,7 @@ flowchart LR
 
 ## 从 VAR–FAM 表到实测记录
 
-[矩阵模板](templates/VAR-FAM.csv)以 variant 为行、family 为列。每个 cell 对应一个交点，可包含多条样本记录。按同一候选和约定范围汇总。整格经独审排除才填 `non-existing`，全部适用判据独审通过才填 `done`，其余填 `undone`。CSV 供人填写，脚本读取 JSON。
+[矩阵模板](templates/VAR-FAM.csv)以 variant 为行、family 为列。每个 cell 对应一个交点，可包含多条样本记录。按同一候选和约定范围汇总。整格经独审排除才填 `non-existing`，全部适用判据独审通过才填 `done`，其余填 `undone`。CSV 供人填写，脚本读取 JSON。完整矩阵是定义分母，不是逐格开发要求。
 
 参考[选样与迁移方法](MC-VERTICAL-WORKFLOW.md)，先试同一行与同一列，再到交点验证组合。抽样顺序不改变分支验收范围。
 
@@ -27,6 +27,7 @@ flowchart LR
 3. **来源**　`sources` 保留 SKU 正文的 T 号、画板的 G 号、版本、原词、需求和取舍。其他来源用稳定编号。“材料领域”用于检索。材料类名归族，用途、形态和工况按需转为条件，具体成分归入实例。原文与本地拟选分开保存。
 4. **材料**　每个 MC 单独维护 `families`。根的 `parent` 为 `null`，其余填本树的父键。说明分组的迁移价值。父子不互证、不重复计数。晶型或用途等交叉属性不强制挂入树。共用路径优先，新增差异指令要有触发条件、必要改动和失败反例。
 5. **抽样**　`samples` 每行绑定一个分支、一个本地材料键、一个条件与目标组合和一份实例。同一分支、组合和实例只选一个统计层级，其他标签留作检索。重复来源合并到 `source_ids`，无外部来源用空数组。固定分支换材料，再固定材料族换分支。空格不自动生成任务。
+6. **指令块**　`instruction_blocks` 绑定行指令、列指令或混合指令的 `scope`。每块至少列代表、边界、迁移和反例 sample，并记录触发条件、输入变换、算法路径、失败处理和版本摘要。迁移证据不足时不得声明 `instruction-covered`。
 
 ## 登记证据
 
@@ -39,6 +40,10 @@ flowchart LR
 | `non-existing` | 定义明确排除且通过独审 | `reason`、`excluded` 记录及定义条款 `clause` |
 
 每条 `evidence` 写 `sample_id`、`reviewer`、`decision`、证据清单位置 `ref` 及其 `sha256`。除排除项外，另填同版 `candidate_sha256`。通过项还要填 `question`、`round`（字符串）、`input_sha256` 和 `output_sha256`。所有摘要用 64 位小写十六进制。原始记录保留实际工况、首次失败与复验过程，索引对应当前裁定。
+
+维护 `C_direct`、`C_effective` 和 `K⊥`。前两者分别统计直接证据和直接证据加独立迁移覆盖，后者取 variant 轴、family 树层级和行列迁移比例的最小值。它们只用于开发规划，不能替代 A/B 验收或把未测 cell 改成 `done`。
+
+当前正式能力门禁仍要求冻结条件网格的全量证据。`instruction_blocks` 在门禁扩展完成前只表示开发期迁移依据，报告必须同时列出直接证据、指令覆盖和未测缺口，不能把 `C_effective` 当作定义完整率。
 
 ## 从仓库根目录查询
 

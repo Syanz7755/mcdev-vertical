@@ -26,6 +26,14 @@
 
 **组合复用（hybrid）**　**◎ B03 × 钢铁** 可借用同行 Al–Cu–Ni 的三元平衡求解流程，结合上方 Fe–C 的钢铁输入处理。需另核数据库对目标体系的覆盖，并验证相分数与元素守恒。通过后沿用共用指令。
 
+### 覆盖系数与行列指令
+
+矩阵描述完整能力边界，不要求逐格开发。每个 MC 维护 `coverage_policy`，用锚点 cell、行指令、列指令、迁移测试和例外单元组合覆盖能力区域。行指令适用于同一 `variant` 的材料迁移，列指令适用于同一 `family` 树层级的分支迁移，算法路径、输入契约、输出判据和失败处理必须一致。
+
+记录两个计划指标。`C_direct` 是直接完成 cell 占适用 cell 的比例，`C_effective` 是直接完成 cell 加经独立迁移验证的 instruction-covered cell 占适用 cell 的比例。另记录 `K⊥`，取 variant 轴、family 树层级和行列迁移三项覆盖比例的最小值。它们只用于比较开发效率，不把未测 cell 静默改成 `done`。
+
+每个 instruction block 至少要有一个正例、一个边界、一个换样迁移和一个反例。证据不足时 cell 仍为 `undone`。矩阵状态继续使用 `done`、`undone`、`non-existing`，另用 `coverage_basis` 标记 `direct`、`row-transfer`、`column-transfer` 或 `hybrid`。
+
 ## 02　双模型协作与单元迭代
 
 **smart model** 为每个入选 cell 设计 2–3 道简单题，明确通过判据。**diligent model（DP models）** 先试已有方法，再根据公开反馈修复并重测，直至题组通过。
@@ -49,7 +57,7 @@
 
 ## 04　版本验收与交付分级
 
-稀疏抽样只决定开发顺序。整版按 **variant 及适用条件组合** 验收，不按 cell 通过率计。
+稀疏抽样决定直接开发顺序，指令块决定可迁移范围。整版按 **variant 及适用条件组合** 验收，但可用经过独立迁移验证的 instruction-covered 证据减少直接 cell 数量。A 级要求锚点、迁移、边界、反例、组合、常用单元和独立留出齐全，B 级再增加适用重计算、Harbor 和发布门禁。
 
 **A 级**　非重计算部分全部通过独审，列明暂缓项。无需通过 Harbor 真实需求题。
 
